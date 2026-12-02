@@ -1,0 +1,45 @@
+# Runs the tests and builds the Android APK on GitHub's servers at every push.
+# The APK can be downloaded from the "Actions" tab → latest run → Artifacts.
+name: Test and build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Create the Android project files if they are missing
+        run: |
+          if [ ! -d android ]; then
+            flutter create . --platforms=android --project-name pocketpantry --org lb.edu.usek
+          fi
+
+      - name: Allow internet access in the release APK (barcode lookup)
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.INTERNET' "$M" || \
+            sed -i 's#<manifest xmlns:android="http://schemas.android.com/apk/res/android">#&\n    <uses-permission android:name="android.permission.INTERNET"/>#' "$M"
+          grep -q 'android.permission.INTERNET' "$M"
+
+      - run: flutter pub get
+      - run: flutter test
+      - run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocketpantry-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
