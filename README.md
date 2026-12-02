@@ -5,15 +5,18 @@ GIN528 – Mobile Programming · Final Exam Part 1 (take-home) · Fall 2026/2027
 **Name:** Carlos Bounahed Harb
 **Student ID:** 202401891
 
+**Demo video:** <Drive  https://drive.google.com/drive/folders/1OsVj4jU4l1d4ndSHFT7FKltqso64jKdq>
+**APK:** <Drive https://drive.google.com/drive/folders/1OsVj4jU4l1d4ndSHFT7FKltqso64jKdq>
+
 PocketPantry records the food you have at home and shows what expires soon, so you use it in time.
 
 ## My three rules (from student ID 202401891)
 
-| Rule | How I got it | Value |
-|---|---|---|
-| **A. Soon threshold** | Last digit of the ID is **1** → table (1 or 6 → 3 days) | **3 days** |
-| **B. Sort order** | Second-to-last digit is **9**, which is odd → by name | **By name**: A–Z; items with the same name → fewest days left first |
-| **C. Extra field** | Sum of the digits: 2+0+2+4+0+1+8+9+1 = **27**; 27 ÷ 3 = 9 remainder **0** → Price | **Price**: a number ≥ 0, shown with two decimals and the currency, e.g. `3.50 USD` |
+| Rule                  | How I got it                                                                      | Value                                                                              |
+| --------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| **A. Soon threshold** | Last digit of the ID is **1** → table (1 or 6 → 3 days)                           | **3 days**                                                                         |
+| **B. Sort order**     | Second-to-last digit is **9**, which is odd → by name                             | **By name**: A–Z; items with the same name → fewest days left first                |
+| **C. Extra field**    | Sum of the digits: 2+0+2+4+0+1+8+9+1 = **27**; 27 ÷ 3 = 9 remainder **0** → Price | **Price**: a number ≥ 0, shown with two decimals and the currency, e.g. `3.50 USD` |
 
 Status rule: `daysLeft = expiry date − today` in calendar days.
 `daysLeft < 0` → **Expired** (red), `0 … 3` → **Soon** (orange), `> 3` → **OK** (green).
@@ -31,15 +34,15 @@ I chose Flutter because:
 
 ## Features
 
-| # | Feature | Where |
-|---|---|---|
-| 1 | Status rule (threshold 3 days) | `lib/logic/rules.dart` → `daysLeft`, `statusFor` |
-| 2 | List screen: name, colored status, days text, price, sorted by name, `PocketPantry (n)` title, empty message, Add button | `lib/screens/list_screen.dart` |
-| 3 | Add / Edit form: name required (≤ 40 chars), expiry date picker (not in the past when adding), price ≥ 0 with ≤ 2 decimals, an error next to each invalid field | `lib/screens/edit_screen.dart` |
-| 4 | Barcode lookup on Open Food Facts: progress indicator and disabled button while waiting, `Product not found`, `No connection, try again` | `lib/services/barcode_service.dart` |
-| 5 | Detail screen with Edit and Delete; the `Delete <name>?` dialog has Cancel / Delete | `lib/screens/detail_screen.dart` |
-| 6 | Persistence with `shared_preferences` (JSON) | `lib/data/pantry_repository.dart` |
-| 7 | Automated tests | `test/` |
+| #   | Feature                                                                                                                                                         | Where                                            |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| 1   | Status rule (threshold 3 days)                                                                                                                                  | `lib/logic/rules.dart` → `daysLeft`, `statusFor` |
+| 2   | List screen: name, colored status, days text, price, sorted by name, `PocketPantry (n)` title, empty message, Add button                                        | `lib/screens/list_screen.dart`                   |
+| 3   | Add / Edit form: name required (≤ 40 chars), expiry date picker (not in the past when adding), price ≥ 0 with ≤ 2 decimals, an error next to each invalid field | `lib/screens/edit_screen.dart`                   |
+| 4   | Barcode lookup on Open Food Facts: progress indicator and disabled button while waiting, `Product not found`, `No connection, try again`                        | `lib/services/barcode_service.dart`              |
+| 5   | Detail screen with Edit and Delete; the `Delete <name>?` dialog has Cancel / Delete                                                                             | `lib/screens/detail_screen.dart`                 |
+| 6   | Persistence with `shared_preferences` (JSON)                                                                                                                    | `lib/data/pantry_repository.dart`                |
+| 7   | Automated tests                                                                                                                                                 | `test/`                                          |
 
 Test barcode: `3017624010701` (Nutella).
 
@@ -74,16 +77,16 @@ flutter test
 
 The tests also run on GitHub at every push (see the **Actions** tab, workflow `.github/workflows/build.yml`).
 
-| File | What it checks |
-|---|---|
-| `test/rules_test.dart` | Status rule at **−1, 0, 3 (threshold) and 4 (threshold + 1)**; daysLeft ignores the time of day; days text; **sort by name with the tie-break** (same name → fewest days left first, case-insensitive); price format and validation; name and date validation |
-| `test/barcode_service_test.dart` | Lookup found / status 0 / no name / no internet / server error (with a fake HTTP client, no real network) |
-| `test/widget_test.dart` | Empty list, sorted list with the three statuses, form errors on an empty Save, barcode fills the name, delete dialog (Cancel keeps, Delete removes and saves) |
+| File                             | What it checks                                                                                                                                                                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `test/rules_test.dart`           | Status rule at **−1, 0, 3 (threshold) and 4 (threshold + 1)**; daysLeft ignores the time of day; days text; **sort by name with the tie-break** (same name → fewest days left first, case-insensitive); price format and validation; name and date validation |
+| `test/barcode_service_test.dart` | Lookup found / status 0 / no name / no internet / server error (with a fake HTTP client, no real network)                                                                                                                                                     |
+| `test/widget_test.dart`          | Empty list, sorted list with the three statuses, form errors on an empty Save, barcode fills the name, delete dialog (Cancel keeps, Delete removes and saves)                                                                                                 |
 
 ## Screenshots
 
-| List | Add / Edit (with errors) | Barcode lookup | Detail | Delete dialog |
-|---|---|---|---|---|
+| List                               | Add / Edit (with errors)           | Barcode lookup                         | Detail                                 | Delete dialog                          |
+| ---------------------------------- | ---------------------------------- | -------------------------------------- | -------------------------------------- | -------------------------------------- |
 | ![List](docs/screenshots/list.png) | ![Form](docs/screenshots/form.png) | ![Lookup](docs/screenshots/lookup.png) | ![Detail](docs/screenshots/detail.png) | ![Delete](docs/screenshots/delete.png) |
 
 ## Project structure
