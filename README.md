@@ -6,6 +6,7 @@ GIN528 – Mobile Programming · Final Exam Part 1 (take-home) · Fall 2026/2027
 **Student ID:** 202401891
 
 **Demo video:** <Drive  [https://drive.google.com/file/d/1aIcpkFErCM4q9R9QKqV-HbCoJVCWHpsS/view?usp=drive_link](https://drive.google.com/file/d/12Xxyc0srgmSQ6quUfQGRpzpjHbkLPv_5/view?usp=drive_link) >
+
 **APK:** <Drive [https://drive.google.com/file/d/1aIcpkFErCM4q9R9QKqV-HbCoJVCWHpsS/view?usp=drive_link](https://drive.google.com/file/d/1aIcpkFErCM4q9R9QKqV-HbCoJVCWHpsS/view?usp=drive_link) >
 
 PocketPantry records the food you have at home and shows what expires soon, so you use it in time.
