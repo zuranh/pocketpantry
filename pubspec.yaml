@@ -1,0 +1,22 @@
+name: pocketpantry
+description: Record the food you have at home and see what expires soon.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Saves the items on the phone (requirement 6: persistence).
+  shared_preferences: ^2.3.0
+  # Calls the Open Food Facts web service (requirement 4: barcode lookup).
+  http: ^1.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
