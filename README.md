@@ -5,8 +5,8 @@ GIN528 – Mobile Programming · Final Exam Part 1 (take-home) · Fall 2026/2027
 **Name:** Carlos Bounahed Harb
 **Student ID:** 202401891
 
-**Demo video:** <Drive  https://drive.google.com/drive/folders/1OsVj4jU4l1d4ndSHFT7FKltqso64jKdq>
-**APK:** <Drive https://drive.google.com/drive/folders/1OsVj4jU4l1d4ndSHFT7FKltqso64jKdq>
+**Demo video:** <Drive  https://drive.google.com/file/d/1aIcpkFErCM4q9R9QKqV-HbCoJVCWHpsS/view?usp=drive_link>
+**APK:** <Drive https://drive.google.com/file/d/1aIcpkFErCM4q9R9QKqV-HbCoJVCWHpsS/view?usp=drive_link>
 
 PocketPantry records the food you have at home and shows what expires soon, so you use it in time.
 
